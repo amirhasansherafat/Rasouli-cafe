@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2d">
+<title>منوی کافه رسولی | Rasouli Café</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--ink:#172235;--navy:#101b2d;--blue:#244d73;--orange:#d98a48;--sand:#f5efe6;--paper:#fffdf9;--muted:#8c8a85;--line:#e9e0d5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--ink);font-family:'Vazirmatn',Tahoma,sans-serif}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 15% 15%,#355779 0,transparent 38%),linear-gradient(130deg,#0c1728,#1a3551 68%,#263f57);color:#fff;padding:28px 20px 48px;text-align:center;border-radius:0 0 34px 34px}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(226,164,105,.25);border-radius:50%;width:250px;height:250px;pointer-events:none}.hero:before{top:-165px;right:-80px}.hero:after{bottom:-205px;left:-90px;width:330px;height:330px}
+.topline{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto 30px;color:#e5d4c3;font-size:11px;letter-spacing:1px}
+.brandmark{width:66px;height:66px;margin:auto;border:1px solid rgba(231,177,124,.75);border-radius:50%;display:grid;place-items:center;color:#efb77f;font-size:29px;box-shadow:0 0 0 7px rgba(231,177,124,.07),0 0 0 14px rgba(231,177,124,.035)}
+.eyebrow{margin:20px 0 4px;color:#e9b985;font-size:10px;letter-spacing:4px;text-transform:uppercase;direction:ltr}
+h1{font-size:34px;letter-spacing:-1px;margin:0;font-weight:800}.latin{font-family:Georgia,serif;font-size:11px;letter-spacing:4px;color:#d6c4b0;direction:ltr;margin-top:3px}
+.tagline{font-size:13px;color:#e7e1d9;margin:18px 0 0;font-weight:300}
+.hero-rule{width:44px;height:1px;background:var(--orange);margin:17px auto 0}
+.wrap{max-width:920px;margin:auto;padding:22px 15px 42px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 2px 19px}.intro h2{font-size:19px;margin:0;color:var(--navy)}.intro p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;cursor:pointer;border:0}.edit-btn,.save-btn{border-radius:30px;padding:9px 14px;font-size:11px;font-weight:600}.edit-btn{background:#f4e5d5;color:#754b2c;border:1px solid #ead3bc}.save-btn{background:var(--navy);color:#fff}
+.hint{display:none;background:#fff6eb;color:#80572f;border:1px solid #ecd0ad;border-radius:12px;padding:10px 13px;font-size:11px;line-height:1.9;margin:0 0 14px}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 14px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;background:transparent;border:1px solid #dfd4c7;color:#665f56;border-radius:30px;padding:8px 15px;font-size:11px;transition:.2s}
+.pill.active{background:var(--navy);border-color:var(--navy);color:#f5c18f;box-shadow:0 5px 14px #14263b24}
+.section{margin:14px 0 27px;scroll-margin-top:15px}.section-head{display:flex;align-items:center;gap:12px;margin:0 2px 13px}.section-icon{width:36px;height:36px;border-radius:12px;background:#eee1d2;color:#9b6336;display:grid;place-items:center;font-size:17px}.section-title{font-size:16px;font-weight:700;color:var(--navy);margin:0}.section-sub{font-size:10px;color:#9a9186;margin-top:1px}.section-head:after{content:"";height:1px;background:var(--line);flex:1;margin-right:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.item{position:relative;display:flex;gap:11px;align-items:center;background:var(--paper);border:1px solid #eee6dc;border-radius:16px;padding:13px 12px;min-width:0;box-shadow:0 5px 18px rgba(43,35,25,.035);transition:transform .2s,border-color .2s}
+.item:hover{transform:translateY(-2px);border-color:#d8b18d}
+.thumb{width:49px;height:49px;flex:0 0 49px;border-radius:13px;background:linear-gradient(145deg,#f6e8d9,#e9d5c0);display:grid;place-items:center;font-size:23px}
+.details{min-width:0;flex:1}.name{font-size:12px;font-weight:700;color:#26364a;line-height:1.7;overflow-wrap:anywhere}.desc{font-size:10px;color:#99938c;line-height:1.6;margin-top:2px}.price{white-space:nowrap;color:#a96835;font-size:11px;font-weight:700;margin-right:auto;align-self:flex-end;padding-bottom:2px}.price small{font-size:9px;color:#aaa197;font-weight:400}
+[contenteditable=true]{outline:1px dashed var(--orange);outline-offset:3px;border-radius:3px}
+.footer{position:relative;overflow:hidden;margin-top:31px;text-align:center;background:linear-gradient(135deg,#101b2d,#1d3a56);color:#e9e2d9;padding:27px 18px;border-radius:22px}
+.footer:before{content:"✦";position:absolute;color:#d99558;opacity:.2;font-size:100px;top:-42px;right:15px}.footer strong{display:block;color:#efb77f;font-size:20px}.footer .footline{font-size:10px;color:#bcb9b2;margin:4px 0 15px}
+.footer a{color:#f1bd8b;text-decoration:none}.contact{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;font-size:11px}.address{font-size:11px;margin:12px 0;color:#d3cec7}
+@media(min-width:650px){.hero{padding:32px 24px 56px}h1{font-size:42px}.wrap{padding-top:29px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.item{padding:15px}}
+@media(max-width:440px){.intro{align-items:flex-start;flex-direction:column}.tools{justify-content:flex-start}.grid{grid-template-columns:1fr}.item{padding:12px 13px}.price{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="topline"><span>NAKA • MAZANDARAN</span><span>EST. RASOULI CAFÉ</span></div>
+ <div class="brandmark">☕</div>
+ <div class="eyebrow">A LITTLE MOMENT, A BETTER MOOD</div>
+ <h1>کافه رسولی</h1><div class="latin">RASOULI CAFÉ</div>
+ <div class="hero-rule"></div>
+ <p class="tagline">قرارهای قشنگ، طعم‌های به‌یادموندنی.</p>
+</header>
+<main class="wrap">
+ <div class="intro"><div><h2>منوی کافه</h2><p>با عشق انتخاب شده، برای لحظه‌های خوش شما</p></div>
+ <div class="tools"><button class="edit-btn" id="editToggle">✎ ویرایش منو</button><button class="save-btn" id="saveBtn" hidden>ذخیره تغییرات</button></div></div>
+ <div class="hint" id="editHint">حالت ویرایش روشن است. روی نام، توضیحات یا قیمت هر محصول بزنید و اطلاعات دلخواهتان را وارد کنید؛ سپس ذخیره تغییرات را انتخاب کنید.</div>
+ <nav class="categories" id="categories">
+  <button class="pill active" data-target="hot">قهوه گرم</button><button class="pill" data-target="cold">نوشیدنی سرد</button><button class="pill" data-target="mocktail">ماکتیل و شیک</button><button class="pill" data-target="dessert">کیک و دسر</button><button class="pill" data-target="food">غذا و فست‌فود</button><button class="pill" data-target="tea">چای و دمنوش</button>
+ </nav>
+ <div id="menu">
+  <section class="section" id="hot"><div class="section-head"><div class="section-icon">☕</div><div><h3 class="section-title">قهوه گرم</h3><div class="section-sub">A warm cup of comfort</div></div></div><div class="grid">
+   <article class="item"><div class="thumb">☕</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+   <article class="item"><div class="thumb">🥛</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+  </div></section>
+  <section class="section" id="cold"><div class="section-head"><div class="section-icon">❄</div><div><h3 class="section-title">نوشیدنی سرد</h3><div class="section-sub">Fresh & refreshing</div></div></div><div class="grid">
+   <article class="item"><div class="thumb">🧋</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+   <article class="item"><div class="thumb">🥤</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+  </div></section>
+  <section class="section" id="mocktail"><div class="section-head"><div class="section-icon">🍹</div><div><h3 class="section-title">ماکتیل و شیک</h3><div class="section-sub">Colorful little pleasures</div></div></div><div class="grid">
+   <article class="item"><div class="thumb">🍹</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+   <article class="item"><div class="thumb">🍓</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+  </div></section>
+  <section class="section" id="dessert"><div class="section-head"><div class="section-icon">🍰</div><div><h3 class="section-title">کیک و دسر</h3><div class="section-sub">A sweet ending</div></div></div><div class="grid">
+   <article class="item"><div class="thumb">🍰</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+   <article class="item"><div class="thumb">🍪</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+  </div></section>
+  <section class="section" id="food"><div class="section-head"><div class="section-icon">🍔</div><div><h3 class="section-title">غذا و فست‌فود</h3><div class="section-sub">Made for good company</div></div></div><div class="grid">
+   <article class="item"><div class="thumb">🍔</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+   <article class="item"><div class="thumb">🥪</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+  </div></section>
+  <section class="section" id="tea"><div class="section-head"><div class="section-icon">🍵</div><div><h3 class="section-title">چای و دمنوش</h3><div class="section-sub">Slow down & enjoy</div></div></div><div class="grid">
+   <article class="item"><div class="thumb">🍵</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+   <article class="item"><div class="thumb">🫖</div><div class="details"><div class="name">نام محصول</div><div class="desc">توضیحات کوتاه محصول</div></div><div class="price">قیمت <small>تومان</small></div></article>
+  </div></section>
+ </div>
+ <footer class="footer"><strong>کافه رسولی</strong><div class="footline">جایی برای ساختن خاطره‌های شیرین</div>
+  <div class="address">مازندران، نکا، جاده نیروگاه</div>
+  <div class="contact"><a href="tel:09304590503">تماس: ۰۹۳۰۴۵۹۰۵۰۳</a><a href="https://instagram.com/Hyper.rasouli" target="_blank" rel="noopener">اینستاگرام: @Hyper.rasouli</a><a href="https://wa.me/989304590503" target="_blank" rel="noopener">سفارش واتساپی</a></div>
+ </footer>
+</main>
+<script>
+const toggle=document.getElementById('editToggle'),save=document.getElementById('saveBtn'),hint=document.getElementById('editHint');let editing=false;
+const fields=()=>document.querySelectorAll('.name,.desc,.price');
+function setEdit(v){editing=v;fields().forEach(e=>e.contentEditable=v?'true':'false');hint.style.display=v?'block':'none';save.hidden=!v;toggle.textContent=v?'پایان ویرایش':'✎ ویرایش منو'}
+function saveMenu(){const data=[...document.querySelectorAll('.item')].map(c=>({name:c.querySelector('.name').innerHTML,desc:c.querySelector('.desc').innerHTML,price:c.querySelector('.price').innerHTML}));localStorage.setItem('rasouliCafeMenu',JSON.stringify(data));setEdit(false);alert('تغییرات در همین مرورگر ذخیره شد.')}
+function loadMenu(){try{const d=JSON.parse(localStorage.getItem('rasouliCafeMenu')||'null');if(d)document.querySelectorAll('.item').forEach((c,i)=>{if(d[i]){c.querySelector('.name').innerHTML=d[i].name;c.querySelector('.desc').innerHTML=d[i].desc;c.querySelector('.price').innerHTML=d[i].price}})}catch(e){}}
+toggle.addEventListener('click',()=>setEdit(!editing));save.addEventListener('click',saveMenu);
+document.querySelectorAll('.pill').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'})}));loadMenu();
+</script>
+</body></html>

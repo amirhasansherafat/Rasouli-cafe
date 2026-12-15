@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل مدیریت کافه رسولی</title>
+<style>
+body{margin:0;background:#101a2b;color:#f4f7fb;font:16px Tahoma;line-height:1.8}.wrap{max-width:900px;width:92%;margin:25px auto}h1,h2{color:#ffc078}.card{background:#17283c;border:1px solid #ffffff25;border-radius:14px;padding:18px;margin:16px 0}input,textarea{box-sizing:border-box;width:100%;padding:11px;margin:5px 0 12px;background:#0e1a29;color:white;border:1px solid #ffffff40;border-radius:8px;font:inherit}button{padding:10px 15px;border:0;border-radius:8px;background:#f28b35;color:#17283c;font-weight:bold;margin:4px;cursor:pointer}.secondary{background:#30445a;color:white}.danger{background:#713b42;color:white}.row{padding:12px 0;border-bottom:1px solid #ffffff25;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.muted{color:#b7c7d9}.hidden{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.status{background:#30445a;padding:12px;border-radius:8px;white-space:pre-wrap}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+<div class="wrap"><h1>پنل مدیریت کافه رسولی ☕</h1>
+<div id="setup" class="card"><h2>تنظیم اتصال</h2>آدرس پروژه و کلید عمومی Supabase را در ابتدای کد جایگزین کنید. کلید محرمانه service_role را وارد نکنید.</div>
+<div id="login" class="card hidden"><h2>ورود مدیر</h2><form id="loginForm">ایمیل<input id="email" type="email" required>رمز عبور<input id="password" type="password" required><button>ورود</button></form></div>
+<div id="app" class="hidden"><div class="card"><button id="logout" class="secondary">خروج</button><span id="who" class="muted"></span></div>
+<div class="card"><h2 id="formTitle">افزودن محصول</h2><form id="productForm"><input id="pid" type="hidden"><div class="grid">
+<div>نام محصول<input id="name" required></div><div>دسته‌بندی<input id="category" required></div><div>قیمت (تومان)<input id="price" type="number" min="0" required></div><div>لینک عکس<input id="image" type="url"></div></div>
+توضیحات<textarea id="description"></textarea><label><input id="available" type="checkbox" checked style="width:auto"> نمایش در سایت</label><button>ذخیره</button><button type="button" id="cancel" class="secondary hidden">لغو ویرایش</button></form></div>
+<div class="card"><h2>محصولات</h2><button id="refresh" class="secondary">به‌روزرسانی</button><div id="list"></div></div></div>
+<p id="status" class="status">در انتظار تنظیمات.</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="PASTE_PROJECT_URL_HERE";
+const SUPABASE_ANON_KEY="PASTE_PUBLISHABLE_OR_ANON_KEY_HERE";
+const $=id=>document.getElementById(id),show=(id,v)=>$(id).classList.toggle("hidden",!v),say=s=>$("status").textContent=s;
+let db,user;
+function reset(){ $("productForm").reset();$("pid").value="";$("available").checked=true;$("formTitle").textContent="افزودن محصول";show("cancel",false)}
+async function refresh(){say("در حال دریافت...");let {data,error}=await db.from("menu_items").select("*").order("sort_order").order("name");if(error){say(error.message);return}$("list").replaceChildren();if(!data.length){$("list").textContent="جدول خالی است؛ محصولات فعلی هنوز منتقل نشده‌اند.";say("اتصال برقرار است.");return}
+for(const p of data){let row=document.createElement("div");row.className="row";let info=document.createElement("div"),b=document.createElement("b"),m=document.createElement("div");b.textContent=p.name;m.className="muted";m.textContent=p.category+" · "+(p.is_available?"فعال":"غیرفعال");info.append(b,m);let price=document.createElement("span");price.textContent=Number(p.price||0).toLocaleString("fa-IR")+" تومان";row.append(info,price);
+let edit=document.createElement("button");edit.className="secondary";edit.textContent="ویرایش";edit.onclick=()=>{$("pid").value=p.id;$("name").value=p.name||"";$("category").value=p.category||"";$("price").value=p.price||0;$("image").value=p.image_url||"";$("description").value=p.description||"";$("available").checked=!!p.is_available;$("formTitle").textContent="ویرایش محصول";show("cancel",true);scrollTo(0,0)};
+let toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=p.is_available?"غیرفعال":"فعال";toggle.onclick=async()=>{let r=await db.from("menu_items").update({is_available:!p.is_available}).eq("id",p.id);if(r.error)say(r.error.message);else refresh()};
+let del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=async()=>{if(confirm("حذف این محصول؟")){let r=await db.from("menu_items").delete().eq("id",p.id);if(r.error)say(r.error.message);else refresh()}};
+row.append(edit,toggle,del);$("list").append(row)}say("محصولات دریافت شدند.")}
+async function checkAdmin(){let r=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();if(r.error||!r.data){await db.auth.signOut();user=null;show("login",true);show("app",false);say("این حساب مدیر ثبت نشده است. طبق فایل SQL آن را مجاز کنید.");return}$("who").textContent=user.email;show("login",false);show("app",true);refresh()}
+$("loginForm").onsubmit=async e=>{e.preventDefault();let r=await db.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(r.error){say(r.error.message);return}user=r.data.user;checkAdmin()};
+$("productForm").onsubmit=async e=>{e.preventDefault();let v={name:$("name").value.trim(),category:$("category").value.trim(),price:Number($("price").value),image_url:$("image").value.trim()||null,description:$("description").value.trim()||null,is_available:$("available").checked};let id=$("pid").value;let r=id?await db.from("menu_items").update(v).eq("id",id):await db.from("menu_items").insert(v);if(r.error){say(r.error.message);return}reset();refresh()};
+$("cancel").onclick=reset;$("refresh").onclick=refresh;$("logout").onclick=async()=>{await db.auth.signOut();user=null;show("app",false);show("login",true)};
+if(SUPABASE_URL.startsWith("https://")&&!SUPABASE_ANON_KEY.startsWith("PASTE_")){db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);show("setup",false);show("login",true);db.auth.getSession().then(r=>{user=r.data.session?.user;if(user)checkAdmin()})}else say("ابتدا آدرس و کلید عمومی Supabase را در کد وارد کنید.");
+</script></html>

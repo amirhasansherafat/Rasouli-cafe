@@ -114,4 +114,121 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
 <div class="contact-card"><b>واتساپ</b><span>پیام به کافه رسولی</span><p><a class="btn" href="https://wa.me/989304590503" target="_blank" rel="noopener">ارسال پیام</a></p></div>
 </div></div></section>
 </main><footer><div class="wrap">© کافه رسولی · Rasouli Cafe</div></footer>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  const URL = "https://jrcfbqgyavnkytefkxnf.supabase.co";
+  const KEY = "sb_publishable_42V_LqRnmOeNljE3NYhcrg_NzRwbG6U";
+
+  const root = document.querySelector("#menu .wrap");
+  if (!root) return;
+
+  const nav = root.querySelector(".menu-nav");
+
+  function formatPrices() {
+    root.querySelectorAll(".price").forEach(el => {
+      const value = el.textContent.trim();
+      if (value && value !== "—" && !value.includes("هزار تومان")) {
+        el.textContent = value + " هزار تومان";
+      }
+    });
+
+    const note = root.querySelector(".note");
+    if (note) note.textContent = "قیمت‌ها به هزار تومان نمایش داده شده‌اند.";
+  }
+
+  function renderMenu(items) {
+    const groups = new Map();
+
+    items.forEach(item => {
+      const category = (item.category || "سایر").trim();
+      if (!groups.has(category)) groups.set(category, []);
+      groups.get(category).push(item);
+    });
+
+    if (!groups.size) return;
+
+    nav.replaceChildren();
+
+    root.querySelectorAll(".menu-group").forEach(section => {
+      section.remove();
+    });
+
+    const fragment = document.createDocumentFragment();
+    let index = 0;
+
+    for (const [category, products] of groups) {
+      const id = "menu-category-" + index++;
+
+      const link = document.createElement("a");
+      link.href = "#" + id;
+      link.textContent = category;
+      nav.append(link);
+
+      const section = document.createElement("div");
+      section.className = "menu-group";
+      section.id = id;
+
+      const heading = document.createElement("h3");
+      heading.textContent = category;
+
+      const grid = document.createElement("div");
+      grid.className = "menu-grid";
+
+      products.forEach(product => {
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const name = document.createElement("b");
+        name.textContent = product.name || "";
+
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent =
+          product.price == null || product.price === ""
+            ? "—"
+            : Number(product.price).toLocaleString("fa-IR") + " هزار تومان";
+
+        item.append(name, price);
+
+        if (product.description) {
+          const desc = document.createElement("small");
+          desc.className = "desc";
+          desc.textContent = product.description;
+          item.append(desc);
+        }
+
+        grid.append(item);
+      });
+
+      section.append(heading, grid);
+      fragment.append(section);
+    }
+
+    nav.after(fragment);
+
+    const note = root.querySelector(".note");
+    if (note) note.textContent = "قیمت‌ها به هزار تومان نمایش داده شده‌اند.";
+  }
+
+  formatPrices();
+
+  if (!window.supabase) return;
+
+  const db = window.supabase.createClient(URL, KEY);
+
+  db.from("menu_items")
+    .select("id,name,description,price,category,is_available,sort_order")
+    .eq("is_available", true)
+    .order("sort_order", { ascending: true })
+    .order("name", { ascending: true })
+    .then(({ data, error }) => {
+      if (!error && data && data.length) {
+        renderMenu(data);
+      }
+    });
+})();
+</script>
+
 </body></html>

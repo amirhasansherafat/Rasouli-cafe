@@ -15,8 +15,8 @@ body{margin:0;background:#101a2b;color:#f4f7fb;font:16px Tahoma;line-height:1.8}
 <p id="status" class="status">در انتظار تنظیمات.</p></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="PASTE_PROJECT_URL_HERE";
-const SUPABASE_ANON_KEY="PASTE_PUBLISHABLE_OR_ANON_KEY_HERE";
+const SUPABASE_URL=https://jrcfbqgyavnkytefkxnf.supabase.co/rest/v1/
+const SUPABASE_ANON_KEY=sb_publishable_42V_LqRnmOeNljE3NYhcrg_NzRwbG6U
 const $=id=>document.getElementById(id),show=(id,v)=>$(id).classList.toggle("hidden",!v),say=s=>$("status").textContent=s;
 let db,user;
 function reset(){ $("productForm").reset();$("pid").value="";$("available").checked=true;$("formTitle").textContent="افزودن محصول";show("cancel",false)}

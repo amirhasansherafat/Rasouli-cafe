@@ -96,7 +96,7 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
  const $=id=>document.getElementById(id);
  const icons={"قهوه گرم":["☕","HOT COFFEE"],"اسپرسو":["🫘","ESPRESSO"],"قهوه سرد و آیس کافی":["🧊","ICED COFFEE"],"ماچا گرم":["🍵","HOT MATCHA"],"ماچا سرد":["🍃","ICED MATCHA"],"شیک‌ها":["🥤","MILK SHAKES"],"نوشیدنی گرم":["♨️","HOT DRINKS"],"نوشیدنی سرد":["🍹","COLD DRINKS"],"قهوه دمی و دمنوش":["🫖","BREW & TEA"],"کیک و شیرینی":["🍰","DESSERT"]};
  let allItems=[],activeCategory="همه";
- const fmt=n=>n==null||n===""?"استعلام قیمت":Number(n).toLocaleString("fa-IR");
+ const fmt=n=>n==null||n===""?"استعلام قیمت":(Number(n)*1000).toLocaleString("fa-IR");
  function renderCategories(){
   const cats=["همه",...new Set(allItems.map(x=>(x.category||"سایر").trim()))];
   const grid=$("categoryGrid");grid.replaceChildren();

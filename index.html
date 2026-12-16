@@ -45,7 +45,7 @@ section{padding:72px 0;scroll-margin-top:76px}.section-title{text-align:center;m
 .desc{display:block;color:#aaa;font-size:.76rem;line-height:1.7}
 .menu-empty{padding:30px;text-align:center;color:#aaa;border:1px dashed #444;border-radius:18px}
 .note{color:#888}
-@media(max-width:700px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{min-height:145px}.menu-grid{grid-template-columns:1fr}.item{min-height:205px}.item-photo{height:145px}.menu-toolbar{position:sticky;top:66px;z-index:4}.menu-section{padding:36px 0 48px}}
+@media(max-width:700px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{min-height:145px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{min-height:190px;padding:9px;border-radius:18px;gap:8px}.item-photo{height:112px;border-radius:12px}.item b{font-size:.88rem}.price-row{gap:5px;padding-top:7px}.price{font-size:.9rem}.price-unit{font-size:.72rem}.menu-toolbar{position:sticky;top:66px;z-index:4}.menu-section{padding:36px 0 48px}}
 @media(min-width:701px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .band{background:linear-gradient(110deg,#17466b,#101d30);border-block:1px solid #f28b3566;text-align:center}.band h2{color:var(--gold2);font-size:2rem}.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.contact-card{padding:22px;background:var(--panel);border:1px solid #f28b3588;border-radius:14px;text-align:center}.contact-card b{display:block;color:var(--gold2);margin-bottom:8px}.contact-card span{color:var(--muted);font-size:.9rem}
 footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-align:center;font-size:.85rem}
@@ -95,7 +95,9 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
  const URL="https://jrcfbqgyavnkytefkxnf.supabase.co";
  const KEY="sb_publishable_42V_LqRnmOeNljE3NYhcrg_NzRwbG6U";
  const $=id=>document.getElementById(id);
- const icons={"قهوه گرم":["☕","HOT COFFEE"],"اسپرسو":["🫘","ESPRESSO"],"قهوه سرد و آیس کافی":["🧊","ICED COFFEE"],"ماچا گرم":["🍵","HOT MATCHA"],"ماچا سرد":["🍃","ICED MATCHA"],"شیک‌ها":["🥤","MILK SHAKES"],"نوشیدنی گرم":["♨️","HOT DRINKS"],"نوشیدنی سرد":["🍹","COLD DRINKS"],"قهوه دمی و دمنوش":["🫖","BREW & TEA"],"کیک و شیرینی":["🍰","DESSERT"]};
+ const icons={"قهوه گرم":["☕","HOT COFFEE"],"اسپرسو":["🫘","ESPRESSO"],"قهوه سرد و آیس کافی":["🧊","ICED COFFEE"],"ماچا گرم":["🍵","HOT MATCHA"],"ماچا سرد":["🍃","ICED MATCHA"],"شیک‌ها":["🥤","MILK SHAKES"],"نوشیدنی گرم":["♨️","HOT DRINKS"],"نوشیدنی سرد":["🍹","COLD DRINKS"],"قهوه دمی و دمنوش":["🫖","BREW & TEA"],"کیک و شیرینی":["🍰","DESSERT"],"غذا":["🍽️","FOOD"]};
+ const foodPhotos={burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",pasta:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85",sandwich:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=85",pizza:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85",chicken:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2e8d1?auto=format&fit=crop&w=900&q=85",food:"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=900&q=85"};
+ function foodPhoto(name,category){const n=(name||"").toLocaleLowerCase("fa");if(/برگر|همبرگر|burger/.test(n))return foodPhotos.burger;if(/پاستا|ماکارونی|لازانیا|pasta/.test(n))return foodPhotos.pasta;if(/ساندویچ|کلاب|هات.?داگ|sandwich/.test(n))return foodPhotos.sandwich;if(/پیتزا|pizza/.test(n))return foodPhotos.pizza;if(/مرغ|چیکن|جوجه|گریل|chicken/.test(n))return foodPhotos.chicken;if(/سالاد|salad/.test(n))return foodPhotos.salad;if((category||"").trim()==="غذا")return foodPhotos.food;return "";}
  let allItems=[],activeCategory="همه";
  const fmt=n=>n==null||n===""?"استعلام قیمت":(Number(n)*1000).toLocaleString("fa-IR");
  function renderCategories(){
@@ -104,7 +106,7 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
   cats.forEach(cat=>{
    const meta=icons[cat]||["☕",cat.toUpperCase()];
    const card=document.createElement("button");card.type="button";card.className="category-card"+(activeCategory===cat?" active":"");
-   const icon=document.createElement("span");icon.className="category-icon";icon.textContent=cat==="همه"?"✦":meta[0];
+   const icon=document.createElement("span");icon.className="category-icon";icon.textContent=cat==="همه"?"✦":meta[0];if(cat==="غذا"){card.style.backgroundImage="linear-gradient(180deg,rgba(8,8,8,.08),rgba(8,8,8,.94)),url("+foodPhotos.food+")";card.style.backgroundSize="cover";card.style.backgroundPosition="center";icon.style.display="none";}
    const name=document.createElement("span");name.className="category-name";name.textContent=cat==="همه"?"تمامی محصولات":cat;
    const en=document.createElement("span");en.className="category-en";en.textContent=cat==="همه"?"ALL MENU":meta[1];
    card.append(icon,name,en);card.onclick=()=>{activeCategory=cat;renderCategories();renderProducts()};grid.append(card);
@@ -118,8 +120,9 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
   if(!rows.length){const empty=document.createElement("div");empty.className="menu-empty";empty.textContent="محصولی پیدا نشد.";grid.append(empty);return}
   rows.forEach(p=>{
    const card=document.createElement("article");card.className="item";
-   if(p.image_url){
-    const img=document.createElement("img");img.className="item-photo";img.src=p.image_url;img.alt=p.name||"تصویر محصول";img.loading="lazy";img.onerror=()=>{img.remove()};card.append(img);
+   const chosenPhoto=p.image_url||foodPhoto(p.name,p.category);
+   if(chosenPhoto){
+    const img=document.createElement("img");img.className="item-photo";img.src=chosenPhoto;img.alt=p.name||"تصویر محصول";img.loading="lazy";img.onerror=()=>{img.remove()};card.append(img);
    }else{
     const ph=document.createElement("div");ph.className="item-photo placeholder";ph.textContent=(icons[p.category]||["☕"])[0];card.append(ph);
    }

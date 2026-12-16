@@ -144,16 +144,13 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
  function normalizePhotoName(value){return (value||"").toLocaleLowerCase("fa").replace(/[ي]/g,"ی").replace(/[ك]/g,"ک").replace(/[\u200c\sـ]/g,"").trim();}
  function menuItemPhoto(name,category,imageUrl){
   const cat=(category||"").trim(),n=normalizePhotoName(name),url=(imageUrl||"").trim();
+  // Prefer the exact image URL saved with the product in Supabase.
+  if(url)return url;
   if(/اسپرسو|espresso/.test(n))return espressoPhoto;
-  if(/آمریکانوآیریش|آمریکانوایریش|امریکانوآیریش|امریکانوایریش|irishamericano/.test(n))return hotCoffeePhotos.irishAmericano;
-  if(/کاراملماکیاتو|کاراملماکیتو|caramelmacchiato/.test(n))return hotCoffeePhotos.caramelMacchiato;
-  if(/کاپوچینو|cappuccino/.test(n))return hotCoffeePhotos.cappuccino;
-  if(/کورتادو|cortado/.test(n))return hotCoffeePhotos.cortado;
-  if(/موکا|mocha/.test(n))return hotCoffeePhotos.mocha;
-  if(/لاته|latte/.test(n))return hotCoffeePhotos.latte||lattePhoto;
+  if(/لاته|latte/.test(n))return lattePhoto;
   if(/آمریکانو|امریکانو|americano/.test(n))return hotCoffeePhotos.americano;
   const food=foodPhoto(name,category);
-  return url||food||categoryPhotos[cat]||categoryPhotos["همه"];
+  return food||categoryPhotos[cat]||categoryPhotos["همه"];
  }
  let allItems=[],activeCategory="همه";
  const fmt=n=>n==null||n===""?"استعلام قیمت":(Number(n)*1000).toLocaleString("fa-IR");

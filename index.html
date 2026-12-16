@@ -18,13 +18,39 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;paddi
 .eyebrow{color:var(--gold);letter-spacing:2px;font-size:.8rem}.hero h1{font-size:clamp(2.6rem,7vw,5.3rem);margin:8px 0;color:var(--gold2);line-height:1.3}.hero p{color:#d5e1ef;max-width:540px;margin:0 auto 28px}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 section{padding:72px 0;scroll-margin-top:76px}.section-title{text-align:center;margin:0 0 10px;color:var(--gold2);font-size:2rem}.sub{text-align:center;color:var(--muted);margin:0 auto 34px;max-width:680px}
 .about{display:grid;grid-template-columns:1.1fr .9fr;gap:42px;align-items:center}.about-card{border:1px solid #f28b3577;background:linear-gradient(145deg,#1c3650,#142438);padding:32px;border-radius:18px}.cup{font-size:5rem;text-align:center;color:var(--gold)}
-.menu-section{background:#13243a}.menu-nav{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:0 auto 30px}.menu-nav a{border:1px solid #f28b3588;border-radius:24px;padding:6px 13px;color:var(--gold2);font-size:.85rem}
-.menu-group{margin:38px 0 0;scroll-margin-top:95px;overflow-wrap:anywhere}.menu-group h3{color:var(--gold2);font-size:1.4rem;border-bottom:1px solid #f28b35;padding-bottom:8px;margin-bottom:16px}
-.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px}.item{display:flex;justify-content:space-between;gap:12px;padding:12px 15px;background:var(--panel);border:1px solid #f28b3566;border-radius:10px}.item b{font-weight:600}.price{white-space:nowrap;color:var(--gold2);font-variant-numeric:tabular-nums}.desc{display:block;color:var(--muted);font-size:.76rem}
+.menu-section{background:#080808;color:#f8f6f2;padding:48px 0 64px}
+.menu-section .section-title{color:#fff;font-size:clamp(1.65rem,5vw,2.25rem)}
+.menu-section .sub{color:#aaa}
+.menu-toolbar{display:flex;gap:10px;margin:22px 0 24px;background:#151515;border:1px solid #292929;border-radius:18px;padding:9px}
+.menu-search{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;padding:8px 12px}
+.menu-search::placeholder{color:#999}
+.menu-filter{border:0;border-radius:12px;background:#e95708;color:white;font:inherit;padding:0 17px;cursor:pointer}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 34px}
+.category-card{min-width:0;min-height:154px;border:1px solid #51443d;border-radius:25px;background:linear-gradient(145deg,#2a1b15,#151515 70%);color:#fff;padding:15px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:.2s;box-shadow:inset 0 1px 0 #ffffff12}
+.category-card.active,.category-card:hover{border-color:#e95708;box-shadow:0 0 0 1px #e9570840}
+.category-icon{width:62px;height:62px;border-radius:18px;border:1px solid #75513f;background:#482818;display:grid;place-items:center;font-size:2rem}
+.category-name{font-weight:700;text-align:center;font-size:.92rem;line-height:1.6}
+.category-en{font-size:.62rem;color:#aaa;letter-spacing:1.2px;text-align:center;text-transform:uppercase;direction:ltr}
+.menu-results-title{display:flex;align-items:center;gap:12px;color:#eee;margin:18px 0 16px;font-size:1.3rem}
+.menu-results-title:before,.menu-results-title:after{content:"";height:1px;background:#666;flex:1}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.item{min-width:0;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:15px 17px;background:#050505;border:1px solid #303030;border-radius:22px;overflow:hidden}
+.item-photo{width:100%;height:120px;object-fit:cover;border-radius:12px;background:linear-gradient(145deg,#21150f,#090909);display:block}
+.item-photo.placeholder{display:grid;place-items:center;color:#b87542;font-size:2.4rem}
+.item-info{display:flex;flex-direction:column;gap:5px;min-height:54px}
+.item b{font-weight:700;color:#fff;font-size:1rem}
+.price-row{display:flex;align-items:center;justify-content:flex-start;gap:9px;border-top:1px dashed #303030;padding-top:10px;margin-top:auto}
+.price{white-space:nowrap;color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.price-unit{color:#aaa;font-size:.83rem}
+.desc{display:block;color:#aaa;font-size:.76rem;line-height:1.7}
+.menu-empty{padding:30px;text-align:center;color:#aaa;border:1px dashed #444;border-radius:18px}
+.note{color:#888}
+@media(max-width:700px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{min-height:145px}.menu-grid{grid-template-columns:1fr}.item{min-height:205px}.item-photo{height:145px}.menu-toolbar{position:sticky;top:66px;z-index:4}.menu-section{padding:36px 0 48px}}
+@media(min-width:701px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .band{background:linear-gradient(110deg,#17466b,#101d30);border-block:1px solid #f28b3566;text-align:center}.band h2{color:var(--gold2);font-size:2rem}.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.contact-card{padding:22px;background:var(--panel);border:1px solid #f28b3588;border-radius:14px;text-align:center}.contact-card b{display:block;color:var(--gold2);margin-bottom:8px}.contact-card span{color:var(--muted);font-size:.9rem}
 footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-align:center;font-size:.85rem}
 .note{font-size:.78rem;color:#b7c7d9;text-align:center;margin-top:20px}
-@media(max-width:700px){.links{gap:12px;font-size:.78rem}.links a:nth-child(2){display:none}.about{grid-template-columns:1fr}.menu-grid,.contact-grid{grid-template-columns:1fr}.hero{min-height:520px}section{padding:55px 0}}
+@media(max-width:700px){.links{gap:12px;font-size:.78rem}.links a:nth-child(2){display:none}.about{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.hero{min-height:520px}section{padding:55px 0}}
 @media(max-width:420px){.links{display:none}.hero h1{font-size:2.6rem}}
 </style></head>
 <body>
@@ -43,68 +69,14 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
 <p style="color:var(--muted)">جایی برای نوشیدن یک فنجان قهوه، دورهمی و ساختن خاطره‌های خوب. منتظرتان هستیم.</p>
 <a class="btn" href="#contact">اطلاعات تماس و آدرس</a></div>
 <div class="about-card"><div class="cup">☕</div><h3 style="text-align:center;color:var(--gold2)">هر فنجان، یک حال خوب</h3><p style="text-align:center;color:var(--muted);margin-bottom:0">مازندران · نکا · جاده نیروگاه</p></div></div></section>
-<section class="menu-section" id="menu"><div class="wrap"><h2 class="section-title">منوی کافه</h2><p class="sub">نوشیدنی‌های کافه رسولی؛ قیمت‌ها مطابق اعداد درج‌شده در منوی ارسالی هستند.</p>
-<div class="menu-nav"><a href="#hotcoffee">قهوه گرم</a><a href="#espresso">اسپرسو</a><a href="#iced">قهوه سرد</a><a href="#matcha">ماچا</a><a href="#shake">شیک</a><a href="#drink">نوشیدنی</a><a href="#tea">دمنوش</a><a href="#bakery">کیک و شیرینی</a></div>
-<div class="menu-group" id="hotcoffee"><h3>قهوه گرم</h3><div class="menu-grid">
-<div class="item"><b>کورتادو</b><span class="price">۱۳۵</span></div><div class="item"><b>آمریکانو</b><span class="price">—</span></div>
-<div class="item"><b>آمریکانو آیریش</b><span class="price">۱۴۵</span></div><div class="item"><b>لاته</b><span class="price">۱۵۵</span></div>
-<div class="item"><b>موکا</b><span class="price">۱۷۵</span></div><div class="item"><b>کارامل ماکیاتو</b><span class="price">۱۷۵</span></div>
-<div class="item"><b>کاپوچینو کلاسیک</b><span class="price">۱۵۵</span></div><div class="item"><b>آیریش کافی</b><span class="price">۱۷۵</span></div></div></div>
-<div class="menu-group" id="espresso"><h3>اسپرسو</h3><div class="menu-grid">
-<div class="item"><b>بروندی</b><span class="price">۱۶۰</span></div><div class="item"><b>۱۰۰٪ عربیکا</b><span class="price">۱۲۰</span></div>
-<div class="item"><b>اسپرسوبار</b><span class="price">—</span></div><div class="item"><b>۷۰٪ روبوستا</b><span class="price">۱۴۰</span></div>
-<div class="item"><b>روسا</b><span class="price">—</span></div><div class="item"><b>۵۰/۵۰</b><span class="price">—</span></div></div></div>
-<div class="menu-group" id="iced"><h3>قهوه سرد و آیس کافی</h3><div class="menu-grid">
-<div class="item"><b>آفوگاتو</b><span class="price">۱۲۰</span></div><div class="item"><b>فرپاچینو کارامل</b><span class="price">۲۵۰</span></div>
-<div class="item"><b>فرپاچینو وانیل</b><span class="price">۲۵۰</span></div><div class="item"><b>آیس موکا</b><span class="price">۱۸۵</span></div>
-<div class="item"><b>آیس کارامل ماکیاتو</b><span class="price">۱۸۵</span></div><div class="item"><b>دالگونا اورئو</b><span class="price">۱۶۵</span></div>
-<div class="item"><b>دالگونا کاراملی</b><span class="price">۱۶۵</span></div><div class="item"><b>کوکونات مارزینی</b><span class="price">۲۱۰</span></div>
-<div class="item"><b>آیس آیریش کافی</b><span class="price">۱۸۵</span></div><div class="item"><b>آیس لاته آفانوسـی</b><span class="price">۱۸۵</span></div></div></div>
-<div class="menu-group" id="matcha"><h3>ماچا گرم</h3><div class="menu-grid">
-<div class="item"><b>چای ماچا</b><span class="price">۱۴۰</span></div><div class="item"><b>چای ماچا دارچینی</b><span class="price">۱۵۰</span></div>
-<div class="item"><b>ماچا لاته</b><span class="price">۲۰۰</span></div><div class="item"><b>ماچا کاپوچینو</b><span class="price">۲۰۰</span></div>
-<div class="item"><b>ماچا هات چاکلت</b><span class="price">۲۱۰</span></div><div class="item"><b>ماچا کاکائویی</b><span class="price">۲۰۰</span></div></div></div>
-<div class="menu-group"><h3>ماچا سرد</h3><div class="menu-grid">
-<div class="item"><b>ماچا لاته</b><span class="price">۲۱۰</span></div><div class="item"><b>ماچا میلک شیک</b><span class="price">۲۷۰</span></div>
-<div class="item"><b>ماچا اسموتی</b><span class="price">۳۰۰</span></div><div class="item"><b>ماچا جومهیتو</b><span class="price">۲۲۰</span></div></div></div>
-<div class="menu-group" id="shake"><h3>شیک‌ها</h3><div class="menu-grid">
-<div class="item"><b>معجون</b><span class="price">۴۵۰</span></div><div class="item"><b>شیک وانیل</b><span class="price">۲۶۰</span></div>
-<div class="item"><b>شیک موز</b><span class="price">۳۴۰</span></div><div class="item"><b>شیک موز گردو</b><span class="price">۳۴۰</span></div>
-<div class="item"><b>شیک موز پسته</b><span class="price">۳۴۰</span></div><div class="item"><b>شیک بادام‌زمینی</b><span class="price">۲۸۰</span></div>
-<div class="item"><b>شیک توت‌فرنگی نوتلا</b><span class="price">۳۰۰</span></div><div class="item"><b>شیک تیرامیسو</b><span class="price">۳۰۰</span></div>
-<div class="item"><b>شیک نسکافه</b><span class="price">۲۸۰</span></div><div class="item"><b>شیک بیسکوییت نوتلا</b><span class="price">۳۸۰</span></div>
-<div class="item"><b>شیک نوتلا</b><span class="price">۳۱۰</span></div><div class="item"><b>شیک کیت‌کت</b><span class="price">۳۱۰</span></div>
-<div class="item"><b>شیک پسته</b><span class="price">۳۰۰</span></div><div class="item"><b>شیک شکلات</b><span class="price">۲۹۰</span></div>
-<div class="item"><b>شیک اورئو</b><span class="price">۳۱۰</span></div><div class="item"><b>شیک لوتوس</b><span class="price">۳۱۰</span></div>
-<div class="item"><b>شیک توت‌فرنگی</b><span class="price">۲۸۰</span></div><div class="item"><b>شیک نوستالژی</b><span class="price">۲۶۰</span></div>
-<div class="item"><b>بیسکوییت مادر</b><span class="price">۳۰۰</span></div><div class="item"><b>شیک قهوه</b><span class="price">۳۵۰</span></div>
-<div class="item"><b>شیک موز شکلات</b><span class="price">۳۵۰</span></div><div class="item"><b>بستنی</b><span class="price">۱۲۰</span></div></div></div>
-<div class="menu-group" id="drink"><h3>نوشیدنی گرم</h3><div class="menu-grid">
-<div class="item"><b>ماسالا</b><span class="price">۱۵۵</span></div><div class="item"><b>کرِی</b><span class="price">۱۵۵</span></div>
-<div class="item"><b>هات چاکلت</b><span class="price">۱۷۰</span></div><div class="item"><b>شیرعسل دارچین</b><span class="price">۱۶۵</span></div>
-<div class="item"><b>شیرعسل زعفران</b><span class="price">۱۷۵</span></div><div class="item"><b>هات لوتوس</b><span class="price">۱۷۰</span></div>
-<div class="item"><b>شیر کاکائو</b><span class="price">۱۶۰</span></div><div class="item"><b>شیر نسکافه گلد</b><span class="price">۱۵۰</span></div>
-<div class="item"><b>کاپوچینو</b><span class="price">۱۵۰</span></div><div class="item"><b>شیر داغ</b><span class="price">۱۰۰</span></div>
-<div class="item"><b>شیر نوتلا</b><span class="price">۱۷۰</span></div></div></div>
-<div class="menu-group"><h3>نوشیدنی سرد</h3><div class="menu-grid">
-<div class="item"><b>لیموناد</b><span class="price">۱۶۰</span></div><div class="item"><b>موهیتو</b><span class="price">۱۸۰</span></div>
-<div class="item"><b>شربت بهارنارنج</b><span class="price">۱۶۰</span></div><div class="item"><b>آیریش توییست</b><span class="price">۱۷۰</span></div>
-<div class="item"><b>شربت زعفران</b><span class="price">۱۶۰</span></div><div class="item"><b>رد سوئیت</b><span class="price">۲۴۰</span></div>
-<div class="item"><b>آلوورا آفانوسی</b><span class="price">۱۶۰</span></div><div class="item"><b>شیر موز</b><span class="price">۲۵۰</span></div>
-<div class="item"><b>شیر پسته</b><span class="price">۲۷۰</span></div><div class="item"><b>شیر موز پسته</b><span class="price">۲۹۰</span></div>
-<div class="item"><b>رِد موهیتو</b><span class="price">۱۹۰</span></div><div class="item"><b>بلو موهیتو</b><span class="price">۱۹۰</span></div>
-<div class="item"><b>آیس چاکلت</b><span class="price">۱۸۰</span></div></div></div>
-<div class="menu-group" id="tea"><h3>قهوه دمی و دمنوش</h3><div class="menu-grid">
-<div class="item"><b>ترک</b><span class="price">۱۳۰</span></div><div class="item"><b>ترک یونانی</b><span class="price">۱۵۰</span></div>
-<div class="item"><b>کمکس</b><span class="price">۲۱۰</span></div><div class="item"><b>وی ۶۰ (V60)</b><span class="price">۲۱۰</span></div>
-<div class="item"><b>کلدبرو</b><span class="price">۱۵۰</span></div><div class="item"><b>چای اولانگ</b><span class="price">۸۰</span></div>
-<div class="item"><b>دمنوش به‌لیمو و بهارنارنج</b><span class="price">۱۸۵</span></div><div class="item"><b>دمنوش آرامش</b><span class="price">۱۷۵</span></div>
-<div class="item"><b>دمنوش سیب و دارچین</b><span class="price">۱۷۵</span></div><div class="item"><b>دمنوش گل‌گاوزبان</b><span class="price">۱۷۵</span></div>
-<div class="item"><b>دمنوش نشاط‌آور و انرژی‌بخش</b><span class="price">۱۷۵</span></div></div></div>
-<div class="menu-group" id="bakery"><h3>کیک و شیرینی</h3><div class="menu-grid">
-<div class="item"><b>انواع کروسان</b><span class="price">—</span></div><div class="item"><b>انواع کوکی</b><span class="price">—</span></div>
-<div class="item"><b>انواع دسر</b><span class="price">—</span></div><div class="item"><b>انواع کیک</b><span class="price">—</span></div></div></div>
-<p class="note">قیمت‌ها همان اعداد خوانده‌شده از عکس منو هستند؛ لطفاً واحد قیمت و موارد ناخوانا را پیش از انتشار نهایی تأیید کنید.</p>
+<section class="menu-section" id="menu"><div class="wrap">
+<h2 class="section-title">منوی کافه رسولی</h2>
+<p class="sub">طعم مورد علاقه‌ات را پیدا کن؛ تازه، خوش‌طعم و مخصوص لحظه‌های خوب.</p>
+<div class="menu-toolbar"><input id="menuSearch" class="menu-search" type="search" placeholder="به دنبال چیزی هستید؟ جستجو کنید..." aria-label="جستجوی محصولات"><button class="menu-filter" id="showAllMenu" type="button">همه</button></div>
+<div class="category-grid" id="categoryGrid" aria-label="دسته‌بندی منو"></div>
+<h3 class="menu-results-title" id="menuResultsTitle">تمامی محصولات</h3>
+<div class="menu-grid" id="menuProducts" aria-live="polite"></div>
+<p class="note">قیمت‌ها به هزار تومان نمایش داده می‌شوند.</p>
 </div></section>
 <section class="band"><div class="wrap"><div class="eyebrow">RASOULI CAFE</div><h2>قرار بعدی‌مان، یک فنجان قهوه</h2><p style="color:var(--muted)">خوشحال می‌شویم میزبان شما باشیم.</p><a class="btn primary" href="tel:09304590503">تماس با کافه</a></div></section>
 <section id="contact"><div class="wrap"><h2 class="section-title">پیدایمان کنید</h2><p class="sub">برای تماس، پیام یا مسیریابی از راه‌های زیر استفاده کنید.</p>
@@ -118,118 +90,60 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
   
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(function () {
-  const URL = "https://jrcfbqgyavnkytefkxnf.supabase.co";
-  const KEY = "sb_publishable_42V_LqRnmOeNljE3NYhcrg_NzRwbG6U";
-
-  const root = document.querySelector("#menu .wrap");
-  if (!root) return;
-
-  const nav = root.querySelector(".menu-nav");
-
-  function formatPrices() {
-    root.querySelectorAll(".price").forEach(el => {
-      const value = el.textContent.trim();
-      if (value && value !== "—" && !value.includes("هزار تومان")) {
-        el.textContent = value + " هزار تومان";
-      }
-    });
-
-    const note = root.querySelector(".note");
-    if (note) note.textContent = "قیمت‌ها به هزار تومان نمایش داده شده‌اند.";
-  }
-
-  function renderMenu(items) {
-    const groups = new Map();
-
-    items.forEach(item => {
-      const category = (item.category || "سایر").trim();
-      if (!groups.has(category)) groups.set(category, []);
-      groups.get(category).push(item);
-    });
-
-    if (!groups.size) return;
-
-    nav.replaceChildren();
-
-    root.querySelectorAll(".menu-group").forEach(section => {
-      section.remove();
-    });
-
-    const fragment = document.createDocumentFragment();
-    let index = 0;
-
-    for (const [category, products] of groups) {
-      const id = "menu-category-" + index++;
-
-      const link = document.createElement("a");
-      link.href = "#" + id;
-      link.textContent = category;
-      nav.append(link);
-
-      const section = document.createElement("div");
-      section.className = "menu-group";
-      section.id = id;
-
-      const heading = document.createElement("h3");
-      heading.textContent = category;
-
-      const grid = document.createElement("div");
-      grid.className = "menu-grid";
-
-      products.forEach(product => {
-        const item = document.createElement("div");
-        item.className = "item";
-
-        const name = document.createElement("b");
-        name.textContent = product.name || "";
-
-        const price = document.createElement("span");
-        price.className = "price";
-        price.textContent =
-          product.price == null || product.price === ""
-            ? "—"
-            : Number(product.price).toLocaleString("fa-IR") + " هزار تومان";
-
-        item.append(name, price);
-
-        if (product.description) {
-          const desc = document.createElement("small");
-          desc.className = "desc";
-          desc.textContent = product.description;
-          item.append(desc);
-        }
-
-        grid.append(item);
-      });
-
-      section.append(heading, grid);
-      fragment.append(section);
-    }
-
-    nav.after(fragment);
-
-    const note = root.querySelector(".note");
-    if (note) note.textContent = "قیمت‌ها به هزار تومان نمایش داده شده‌اند.";
-  }
-
-  formatPrices();
-
-  if (!window.supabase) return;
-
-  const db = window.supabase.createClient(URL, KEY);
-
-  db.from("menu_items")
-    .select("id,name,description,price,category,is_available,sort_order")
-    .eq("is_available", true)
-    .order("sort_order", { ascending: true })
-    .order("name", { ascending: true })
-    .then(({ data, error }) => {
-      if (!error && data && data.length) {
-        renderMenu(data);
-      }
-    });
+(function(){
+ const URL="https://jrcfbqgyavnkytefkxnf.supabase.co";
+ const KEY="sb_publishable_42V_LqRnmOeNljE3NYhcrg_NzRwbG6U";
+ const $=id=>document.getElementById(id);
+ const icons={"قهوه گرم":["☕","HOT COFFEE"],"اسپرسو":["🫘","ESPRESSO"],"قهوه سرد و آیس کافی":["🧊","ICED COFFEE"],"ماچا گرم":["🍵","HOT MATCHA"],"ماچا سرد":["🍃","ICED MATCHA"],"شیک‌ها":["🥤","MILK SHAKES"],"نوشیدنی گرم":["♨️","HOT DRINKS"],"نوشیدنی سرد":["🍹","COLD DRINKS"],"قهوه دمی و دمنوش":["🫖","BREW & TEA"],"کیک و شیرینی":["🍰","DESSERT"]};
+ let allItems=[],activeCategory="همه";
+ const fmt=n=>n==null||n===""?"استعلام قیمت":Number(n).toLocaleString("fa-IR");
+ function renderCategories(){
+  const cats=["همه",...new Set(allItems.map(x=>(x.category||"سایر").trim()))];
+  const grid=$("categoryGrid");grid.replaceChildren();
+  cats.forEach(cat=>{
+   const meta=icons[cat]||["☕",cat.toUpperCase()];
+   const card=document.createElement("button");card.type="button";card.className="category-card"+(activeCategory===cat?" active":"");
+   const icon=document.createElement("span");icon.className="category-icon";icon.textContent=cat==="همه"?"✦":meta[0];
+   const name=document.createElement("span");name.className="category-name";name.textContent=cat==="همه"?"تمامی محصولات":cat;
+   const en=document.createElement("span");en.className="category-en";en.textContent=cat==="همه"?"ALL MENU":meta[1];
+   card.append(icon,name,en);card.onclick=()=>{activeCategory=cat;renderCategories();renderProducts()};grid.append(card);
+  });
+ }
+ function renderProducts(){
+  const q=$("menuSearch").value.trim().toLocaleLowerCase("fa");
+  const rows=allItems.filter(p=>(activeCategory==="همه"||p.category===activeCategory)&&(!q||((p.name||"")+" "+(p.category||"")+" "+(p.description||"")).toLocaleLowerCase("fa").includes(q)));
+  $("menuResultsTitle").textContent=activeCategory==="همه"?"تمامی محصولات":activeCategory;
+  const grid=$("menuProducts");grid.replaceChildren();
+  if(!rows.length){const empty=document.createElement("div");empty.className="menu-empty";empty.textContent="محصولی پیدا نشد.";grid.append(empty);return}
+  rows.forEach(p=>{
+   const card=document.createElement("article");card.className="item";
+   if(p.image_url){
+    const img=document.createElement("img");img.className="item-photo";img.src=p.image_url;img.alt=p.name||"تصویر محصول";img.loading="lazy";img.onerror=()=>{img.remove()};card.append(img);
+   }else{
+    const ph=document.createElement("div");ph.className="item-photo placeholder";ph.textContent=(icons[p.category]||["☕"])[0];card.append(ph);
+   }
+   const info=document.createElement("div");info.className="item-info";
+   const name=document.createElement("b");name.textContent=p.name||"";
+   info.append(name);
+   if(p.description){const desc=document.createElement("small");desc.className="desc";desc.textContent=p.description;info.append(desc)}
+   const row=document.createElement("div");row.className="price-row";
+   const price=document.createElement("span");price.className="price";price.textContent=fmt(p.price);
+   const unit=document.createElement("span");unit.className="price-unit";unit.textContent=p.price==null||p.price===""?"":"تومان";
+   row.append(price,unit);card.append(info,row);grid.append(card);
+  });
+ }
+ function init(items){allItems=items.filter(p=>p.is_available!==false);renderCategories();renderProducts()}
+ $("menuSearch").addEventListener("input",renderProducts);
+ $("showAllMenu").addEventListener("click",()=>{activeCategory="همه";$("menuSearch").value="";renderCategories();renderProducts()});
+ try{
+  const sdk=window.supabase||window.Supabase;
+  if(!sdk||typeof sdk.createClient!=="function")throw new Error("کتابخانه منو بارگذاری نشد.");
+  const db=sdk.createClient(URL,KEY);
+  db.from("menu_items").select("id,name,description,price,category,image_url,is_available,sort_order").eq("is_available",true).order("sort_order",{ascending:true}).order("name",{ascending:true}).then(({data,error})=>{
+   if(error){$("menuProducts").textContent="بارگذاری منو با خطا روبه‌رو شد.";return}
+   init(data||[]);
+  }).catch(()=>{$("menuProducts").textContent="اتصال به منو برقرار نشد."});
+ }catch(e){$("menuProducts").textContent="اتصال به منو برقرار نشد."}
 })();
 </script>
-
 </body></html>

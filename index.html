@@ -141,7 +141,15 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
  const categoryPhotos={"همه":makeCategoryArt("☕","#493321","#17110d"),"قهوه گرم":makeCategoryArt("☕","#68452d","#21150e"),"اسپرسو":makeCategoryArt("🫘","#49301f","#120d09"),"قهوه سرد و آیس کافی":makeCategoryArt("🧊","#315d68","#102a32"),"ماچا گرم":makeCategoryArt("🍵","#536b43","#1b2b1c"),"ماچا سرد":makeCategoryArt("🍃","#42694d","#15291e"),"شیک‌ها":makeCategoryArt("🥤","#79533e","#2a1714"),"نوشیدنی گرم":makeCategoryArt("♨️","#70462f","#26150e"),"نوشیدنی سرد":makeCategoryArt("🍹","#39727a","#102d35"),"قهوه دمی و دمنوش":makeCategoryArt("🫖","#705638","#241b12"),"کیک و شیرینی":makeCategoryArt("🍰","#79505a","#2b1720"),"غذا":makeCategoryArt("🍽️","#72502e","#25170e")}
  const foodPhotos={burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",pasta:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85",sandwich:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=85",pizza:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85",chicken:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2e8d1?auto=format&fit=crop&w=900&q=85",food:"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=900&q=85"};
  function foodPhoto(name,category){const n=(name||"").toLocaleLowerCase("fa");if(/برگر|همبرگر|burger/.test(n))return foodPhotos.burger;if(/پاستا|ماکارونی|لازانیا|pasta/.test(n))return foodPhotos.pasta;if(/ساندویچ|کلاب|هات.?داگ|sandwich/.test(n))return foodPhotos.sandwich;if(/پیتزا|pizza/.test(n))return foodPhotos.pizza;if(/مرغ|چیکن|جوجه|گریل|chicken/.test(n))return foodPhotos.chicken;if(/سالاد|salad/.test(n))return foodPhotos.salad;if((category||"").trim()==="غذا")return foodPhotos.food;return "";}
- function menuItemPhoto(name,category,imageUrl){const cat=(category||"").trim();const url=(imageUrl||"").trim();return url||categoryPhotos[cat]||categoryPhotos["همه"]; }
+ function normalizePhotoName(value){return (value||"").toLocaleLowerCase("fa").replace(/[ي]/g,"ی").replace(/[ك]/g,"ک").replace(/[\u200c\sـ]/g,"").trim();}
+ function menuItemPhoto(name,category,imageUrl){
+  const cat=(category||"").trim(),n=normalizePhotoName(name),url=(imageUrl||"").trim();
+  if(/اسپرسو|espresso/.test(n))return espressoPhoto;
+  if(/لاته|لاته/.test(n))return lattePhoto;
+  if(/آمریکانو|امریکانو|americano/.test(n))return hotCoffeePhotos.americano;
+  const food=foodPhoto(name,category);
+  return url||food||categoryPhotos[cat]||categoryPhotos["همه"];
+ }
  let allItems=[],activeCategory="همه";
  const fmt=n=>n==null||n===""?"استعلام قیمت":(Number(n)*1000).toLocaleString("fa-IR");
  function renderCategories(){

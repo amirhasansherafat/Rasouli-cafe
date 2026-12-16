@@ -55,35 +55,52 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
 @media(max-width:420px){.links{display:none}.hero h1{font-size:2.6rem}}
 
 /* premium-menu-refresh */
-.menu-section{background:radial-gradient(ellipse at 50% 0%,#292018 0%,#11100f 42%,#090909 100%);color:#f7f1e8;padding:58px 0 76px}
-.menu-section .section-title{color:#f4d6a0;font-family:Tahoma,Arial,sans-serif;letter-spacing:-.5px;text-shadow:0 3px 18px #d18a3b22}
-.menu-section .sub{color:#b8aa98;max-width:560px}
-.menu-toolbar{max-width:760px;margin:26px auto 30px;padding:8px;background:#171513;border:1px solid #5c4936;border-radius:16px;box-shadow:0 12px 35px #0007}
+.menu-section{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% -8%,#49301b 0%,#1a1510 30%,#090909 72%);color:#f7f1e8;padding:62px 0 78px}
+.menu-section:before{content:"";position:absolute;inset:14px 10px;border:1px solid #a8793c35;border-radius:28px;pointer-events:none;z-index:-1}
+.menu-section .wrap{max-width:1180px}
+.menu-section .section-title{position:relative;color:#f2cc8e;font-size:clamp(2rem,5vw,2.7rem);font-weight:900;letter-spacing:-.7px;text-shadow:0 3px 22px #d18a3b30;margin:10px 0}
+.menu-section .section-title:after{content:"✦";display:block;width:130px;margin:3px auto 0;color:#c18a4c;font-size:1rem;letter-spacing:9px;border-bottom:1px solid #8b653d;padding-bottom:7px}
+.menu-section .sub{color:#c5b39b;max-width:600px;margin:8px auto 32px}
+.menu-toolbar{max-width:780px;margin:28px auto 32px;padding:8px;background:#17130f;border:1px solid #745333;border-radius:17px;box-shadow:0 14px 34px #0009}
 .menu-search{color:#fff}
-.menu-search::placeholder{color:#998d80}
-.menu-filter{background:linear-gradient(135deg,#d7a65e,#a96b2d);color:#17100a;font-weight:700;border-radius:11px}
-.category-grid{gap:16px;margin:26px 0 38px}
-.category-card{border:1px solid #66513a;border-radius:22px;background-color:#201912;box-shadow:0 10px 26px #0008;transition:transform .22s,border-color .22s,box-shadow .22s}
-.category-card:before{background:linear-gradient(180deg,#09090918 0%,#09090948 38%,#090909df 100%)}
-.category-card.active,.category-card:hover{border-color:#e4b66f;box-shadow:0 0 0 1px #e4b66f55,0 14px 30px #0009;transform:translateY(-2px)}
-.category-card .category-name{color:#fff;font-weight:800;text-shadow:0 2px 8px #000}
-.category-card .category-en{color:#e7bd83;letter-spacing:1.8px}
-.category-icon{border:1px solid #b68a55;background:linear-gradient(145deg,#49331f,#21160e);box-shadow:0 5px 16px #0006}
-.menu-results-title{color:#f1d5aa;font-size:1.25rem;margin:22px 0}
-.menu-results-title:before,.menu-results-title:after{background:linear-gradient(90deg,transparent,#8c6b43,transparent)}
-.menu-grid{gap:18px}
-.item{background:linear-gradient(155deg,#201b16,#100f0e 70%);border:1px solid #51402e;border-radius:20px;padding:13px;box-shadow:0 12px 28px #0007;transition:transform .2s,border-color .2s}
-.item:hover{transform:translateY(-3px);border-color:#bd9057}
-.item-photo{border-radius:13px;background:#21180f}
-.item-info{padding:2px 3px}
-.item b{color:#f8ead6;font-size:1.05rem}
-.desc{color:#b8aa98}
-.price-row{border-top:1px solid #5a4937;padding:10px 3px 0}
-.price{color:#edc58c;font-size:1.05rem}
-.price-unit{color:#b8aa98}
-.menu-empty{border-color:#72583c;color:#c7b9a7;background:#171310}
-@media(max-width:700px){.menu-section{padding:42px 0 56px}.category-grid{gap:11px;margin:20px 0 30px}.category-card{border-radius:18px}.menu-grid{gap:11px}.item{padding:9px;border-radius:16px}.item b{font-size:.92rem}.price{font-size:.88rem}}
-
+.menu-search::placeholder{color:#a99a87}
+.menu-filter{background:linear-gradient(135deg,#f0cc91,#a96b2d);color:#1a1209;font-weight:800;border-radius:12px}
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 40px;padding:4px 0 12px}
+.category-card{aspect-ratio:1.5;min-height:150px;border:1px solid #8c673f;border-radius:22px;background-color:#21170f;box-shadow:0 12px 30px #0009;transition:transform .22s,border-color .22s,box-shadow .22s}
+.category-card:before{background:linear-gradient(180deg,#08060405 0%,#08060450 42%,#080604e8 100%)}
+.category-card.active,.category-card:hover{border-color:#f0c17b;box-shadow:0 0 0 1px #e4b66f66,0 16px 34px #000b;transform:translateY(-3px)}
+.category-card .category-name{color:#fff;font-size:1.12rem;font-weight:900;text-shadow:0 2px 9px #000}
+.category-card .category-en{color:#e9bd7c;letter-spacing:1.7px}
+.category-icon{width:58px;height:58px;border:1px solid #bd9057;background:linear-gradient(145deg,#50351e,#20140d);box-shadow:0 6px 18px #0008}
+.menu-results-title{color:#f2d6aa;font-size:1.35rem;margin:24px 0}
+.menu-results-title:before,.menu-results-title:after{background:linear-gradient(90deg,transparent,#9a7144,transparent)}
+.menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.item{min-height:0;background:linear-gradient(155deg,#211a13,#0d0c0b 75%);border:1px solid #634a30;border-radius:21px;padding:13px;box-shadow:0 13px 30px #0009;transition:transform .2s,border-color .2s,box-shadow .2s}
+.item:hover{transform:translateY(-3px);border-color:#d5a466;box-shadow:0 17px 36px #000b}
+.item-photo{height:auto;aspect-ratio:1.35;object-fit:cover;border-radius:14px;background:#21180f}
+.item-info{padding:3px 3px 0;min-height:52px}
+.item b{color:#fff0dc;font-size:1.06rem}
+.desc{color:#c0ad96}
+.price-row{border-top:1px solid #604a33;padding:11px 3px 1px}
+.price{color:#efc58a;font-size:1.08rem}
+.price-unit{color:#b9a58c}
+.menu-empty{border-color:#80603d;color:#d0bea7;background:#17120d}
+@media(max-width:700px){
+ .menu-section{padding:43px 0 58px}
+ .menu-section:before{inset:8px 5px;border-radius:20px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 30px}
+ .category-card{aspect-ratio:1.25;min-height:0;border-radius:17px;padding:10px}
+ .category-card .category-name{font-size:.96rem}
+ .category-card .category-en{font-size:.65rem}
+ .category-icon{width:48px;height:48px;font-size:1.7rem}
+ .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .item{padding:9px;border-radius:16px}
+ .item-photo{aspect-ratio:1.15;border-radius:11px}
+ .item b{font-size:.93rem}
+ .price{font-size:.9rem}
+ .menu-toolbar{top:66px}
+}
+@media(max-width:360px){.menu-grid{grid-template-columns:1fr}.item-photo{aspect-ratio:1.5}}
 </style><!-- menu-release-refresh-2026-12-16 --><!-- seo-persian-release-2026-12-16 -->
 <meta name="description" content="کافه رسولی در نکا، مازندران؛ مشاهده منوی آنلاین قهوه، اسپرسو، آیس کافی، ماچا، شیک، نوشیدنی، کیک و غذا همراه با قیمت و راه‌های تماس.">
 <meta name="robots" content="index, follow, max-image-preview:large">

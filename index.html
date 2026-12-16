@@ -145,7 +145,12 @@ footer{border-top:1px solid #f28b3566;padding:25px 0;color:var(--muted);text-ali
  function menuItemPhoto(name,category,imageUrl){
   const cat=(category||"").trim(),n=normalizePhotoName(name),url=(imageUrl||"").trim();
   if(/اسپرسو|espresso/.test(n))return espressoPhoto;
-  if(/لاته|لاته/.test(n))return lattePhoto;
+  if(/آمریکانوآیریش|آمریکانوایریش|امریکانوآیریش|امریکانوایریش|irishamericano/.test(n))return hotCoffeePhotos.irishAmericano;
+  if(/کاراملماکیاتو|کاراملماکیتو|caramelmacchiato/.test(n))return hotCoffeePhotos.caramelMacchiato;
+  if(/کاپوچینو|cappuccino/.test(n))return hotCoffeePhotos.cappuccino;
+  if(/کورتادو|cortado/.test(n))return hotCoffeePhotos.cortado;
+  if(/موکا|mocha/.test(n))return hotCoffeePhotos.mocha;
+  if(/لاته|latte/.test(n))return hotCoffeePhotos.latte||lattePhoto;
   if(/آمریکانو|امریکانو|americano/.test(n))return hotCoffeePhotos.americano;
   const food=foodPhoto(name,category);
   return url||food||categoryPhotos[cat]||categoryPhotos["همه"];

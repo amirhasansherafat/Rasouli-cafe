@@ -438,15 +438,31 @@ footer{border-color:#34527f}
  const foodPhotos={burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85",pasta:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85",sandwich:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=85",pizza:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85",chicken:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2e8d1?auto=format&fit=crop&w=900&q=85",food:"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=900&q=85"};
  function foodPhoto(name,category){const n=(name||"").toLocaleLowerCase("fa");if(/برگر|همبرگر|burger/.test(n))return foodPhotos.burger;if(/پاستا|ماکارونی|لازانیا|pasta/.test(n))return foodPhotos.pasta;if(/ساندویچ|کلاب|هات.?داگ|sandwich/.test(n))return foodPhotos.sandwich;if(/پیتزا|pizza/.test(n))return foodPhotos.pizza;if(/مرغ|چیکن|جوجه|گریل|chicken/.test(n))return foodPhotos.chicken;if(/سالاد|salad/.test(n))return foodPhotos.salad;if((category||"").trim()==="غذا")return foodPhotos.food;return "";}
  function normalizePhotoName(value){return (value||"").toLocaleLowerCase("fa").replace(/[ي]/g,"ی").replace(/[ك]/g,"ک").replace(/[\u200c\sـ]/g,"").trim();}
- function menuItemPhoto(name,category,imageUrl){
+ const itemPhotoPools={
+  "قهوه گرم":[espressoPhoto,lattePhoto,hotCoffeePhotos.americano,"https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"],
+  "اسپرسو":[espressoPhoto,"https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=900&q=85"],
+  "قهوه سرد و آیس کافی":["https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=85"],
+  "ماچا گرم":["https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85"],
+  "ماچا سرد":["https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=900&q=85"],
+  "شیک‌ها":["https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=900&q=85"],
+  "نوشیدنی گرم":["https://images.unsplash.com/photo-1544787219-7f47xiv?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85"],
+  "نوشیدنی سرد":["https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1513558161293-c004e6b1ad6?auto=format&fit=crop&w=900&q=85"],
+  "آبمیوه‌های طبیعی":["https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=900&q=85"],
+  "قهوه دمی و دمنوش":["https://images.unsplash.com/photo-1544787219-7f47xiv?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=900&q=85"],
+  "کیک و شیرینی":["https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85"],
+  "غذا":[foodPhotos.burger,foodPhotos.pasta,foodPhotos.sandwich,foodPhotos.pizza,foodPhotos.chicken,foodPhotos.salad,foodPhotos.food]
+};
+function menuItemPhoto(name,category,imageUrl){
   const cat=(category||"").trim(),n=normalizePhotoName(name),url=(imageUrl||"").trim();
-  // Prefer the exact image URL saved with the product in Supabase.
   if(url)return url;
   if(/اسپرسو|espresso/.test(n))return espressoPhoto;
   if(/لاته|latte/.test(n))return lattePhoto;
   if(/آمریکانو|امریکانو|americano/.test(n))return hotCoffeePhotos.americano;
   const food=foodPhoto(name,category);
-  return food||categoryPhotos[cat]||categoryPhotos["همه"];
+  if(food)return food;
+  const pool=itemPhotoPools[cat]||[categoryPhotos[cat]||categoryPhotos["همه"]];
+  let hash=0;for(let i=0;i<(name||"").length;i++)hash=(hash*31+(name||"").charCodeAt(i))>>>0;
+  return pool[hash%pool.length];
  }
  let allItems=[],activeCategory="همه";
  const fmt=n=>n==null||n===""?"استعلام قیمت":(Number(n)*1000).toLocaleString("fa-IR");

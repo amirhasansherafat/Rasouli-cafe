@@ -537,3 +537,25 @@ function menuItemPhoto(name,category,imageUrl){
 .menu-section .section-title:after{border-color:#ff8a24}
 @media(max-width:700px){.hero{min-height:430px}.hero-inner{padding:84px 0 34px}.seal{width:160px;height:160px}.hero h1{font-size:2.35rem}.hero p{font-size:.72rem;letter-spacing:2px}.actions .btn{font-size:.8rem;padding:8px 16px}}
 </style>
+
+<style id="rasouli-storefront-background">
+.hero{
+ background-image:linear-gradient(180deg,rgba(3,10,23,.18) 0%,rgba(3,10,23,.42) 48%,#07152b 100%),url("/rasouli-cafe-bg.webp");
+ background-position:center 42%;
+ background-size:cover;
+ background-repeat:no-repeat;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ width:auto;
+ height:auto;
+ border:0;
+ border-radius:0;
+ background:linear-gradient(180deg,rgba(3,10,23,.08),rgba(3,10,23,.35) 58%,#07152b 100%);
+}
+.hero:after{display:none}
+.seal{background:#07152b}
+@media(max-width:700px){.hero{background-position:center 45%;background-size:cover}}
+</style>

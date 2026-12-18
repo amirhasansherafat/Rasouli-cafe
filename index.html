@@ -508,7 +508,23 @@ function menuItemPhoto(name,category,imageUrl){
    row.append(price,unit);card.append(info,row);grid.append(card);
   });
  }
- function init(items){const available=items.filter(p=>p.is_available!==false);allItems=available.length?available:items;renderCategories();renderProducts()}
+ function init(items){
+  const freshJuices=[
+   {id:"fresh-apple-500",name:"آب سیب نیم لیتری",description:"۵۰۰ میلی‌لیتر",price:200,category:"آبمیوه‌های طبیعی",image_url:"",is_available:true,sort_order:900},
+   {id:"fresh-apple-1000",name:"آب سیب یک لیتری",description:"۱ لیتر",price:350,category:"آبمیوه‌های طبیعی",image_url:"",is_available:true,sort_order:901},
+   {id:"fresh-carrot-500",name:"آب هویج نیم لیتری",description:"۵۰۰ میلی‌لیتر",price:150,category:"آبمیوه‌های طبیعی",image_url:"",is_available:true,sort_order:902},
+   {id:"fresh-carrot-1000",name:"آب هویج یک لیتری",description:"۱ لیتر",price:300,category:"آبمیوه‌های طبیعی",image_url:"",is_available:true,sort_order:903},
+   {id:"fresh-pomegranate-500",name:"آب انار نیم لیتری",description:"۵۰۰ میلی‌لیتر",price:250,category:"آبمیوه‌های طبیعی",image_url:"",is_available:true,sort_order:904},
+   {id:"fresh-pomegranate-1000",name:"آب انار یک لیتری",description:"۱ لیتر",price:450,category:"آبمیوه‌های طبیعی",image_url:"",is_available:true,sort_order:905},
+   {id:"fresh-orange-500",name:"آب پرتقال نیم لیتری",description:"۵۰۰ میلی‌لیتر",price:200,category:"آبمیوه‌های طبیعی",image_url:"",is_available:true,sort_order:906},
+   {id:"fresh-orange-1000",name:"آب پرتقال یک لیتری",description:"۱ لیتر",price:350,category:"آبمیوه‌های طبیعی",image_url:"",is_available:true,sort_order:907},
+   {id:"fresh-celery-500",name:"آب کرفس نیم لیتری",description:"۵۰۰ میلی‌لیتر",price:185,category:"آبمیوه‌های طبیعی",image_url:"",is_available:true,sort_order:908},
+   {id:"fresh-celery-1000",name:"آب کرفس یک لیتری",description:"۱ لیتر",price:285,category:"آبمیوه‌های طبیعی",image_url:"",is_available:true,sort_order:909}
+  ];
+  const names=new Set(items.map(p=>(p.name||"").trim()));
+  const merged=[...items,...freshJuices.filter(p=>!names.has(p.name))];
+  const available=merged.filter(p=>p.is_available!==false);allItems=available.length?available:merged;renderCategories();renderProducts()
+ }
  $("menuSearch").addEventListener("input",renderProducts);
  $("showAllMenu").addEventListener("click",()=>{activeCategory="همه";$("menuSearch").value="";renderCategories();renderProducts()});
  const menuHeaders={apikey:KEY,Authorization:"Bearer "+KEY,Accept:"application/json"};

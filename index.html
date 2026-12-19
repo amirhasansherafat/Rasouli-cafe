@@ -384,6 +384,19 @@ footer{border-color:#34527f}
   "hasMenu": "https://rasoulicafe.ir/#menu"
 }
 </script>
+
+<style id="rasouli-product-images-visible-fix">
+/* Product cards: make each live menu item's own photo unmistakably visible. */
+#menuProducts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#menuProducts .item{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;min-width:0!important;min-height:0!important;height:100%!important;gap:9px!important;padding:9px!important}
+#menuProducts .item-photo{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;height:auto!important;aspect-ratio:1.18!important;max-width:none!important;object-fit:cover!important;border-radius:12px!important}
+#menuProducts .item-info{display:flex!important;grid-column:auto!important;grid-row:auto!important;min-height:42px!important;width:100%!important;padding:2px 3px!important;align-items:flex-start!important;justify-content:flex-start!important}
+#menuProducts .price-row{display:flex!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;margin-top:auto!important;padding:8px 3px 2px!important;border-top:1px solid #34527f!important}
+#menuProducts .item b{font-size:.94rem!important;line-height:1.7!important}
+#menuProducts .price{font-size:.94rem!important}
+@media(min-width:701px){#menuProducts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}#menuProducts .item-photo{aspect-ratio:1.25!important}}
+@media(max-width:360px){#menuProducts{gap:8px!important}#menuProducts .item{padding:7px!important}#menuProducts .item b{font-size:.84rem!important}}
+</style>
 </head>
 <body>
 <header><div class="wrap"><nav>
